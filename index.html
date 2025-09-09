@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uppunuthala Swathi - Developer Portfolio</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(64, 224, 208, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        /* Glass morphism utility */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            padding: 15px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #40e0d0;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #40e0d0, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero h2 {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            margin-bottom: 15px;
+            color: #b0b0b0;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            margin-bottom: 40px;
+            color: #d0d0d0;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #40e0d0, #ff6b6b);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(64, 224, 208, 0.3);
+        }
+
+        .social-links {
+            margin-top: 30px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin: 0 15px;
+            font-size: 2rem;
+            color: #40e0d0;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px);
+            color: #ff6b6b;
+        }
+
+        .resume-actions {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .quick-connect {
+            margin: 20px 0;
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E) !important;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
+            font-size: 1.1rem;
+            padding: 15px 35px;
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(37, 211, 102, 0.4);
+        }
+
+
+
+        /* Section Styles */
+        .section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section h2 {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            text-align: center;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, #40e0d0, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* About Section */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px;
+            text-align: center;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .skill-category {
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(64, 224, 208, 0.2);
+        }
+
+        .skill-category h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #40e0d0;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .skill-tag {
+            padding: 8px 16px;
+            background: rgba(64, 224, 208, 0.2);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(64, 224, 208, 0.3);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .project-card {
+            padding: 30px;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(64, 224, 208, 0.2);
+        }
+
+        .project-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #40e0d0;
+        }
+
+        .project-card p {
+            margin-bottom: 20px;
+            color: #d0d0d0;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tech-tag {
+            padding: 4px 12px;
+            background: rgba(255, 107, 107, 0.2);
+            border-radius: 15px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(255, 107, 107, 0.3);
+        }
+
+        /* Blog Section */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .blog-card {
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(64, 224, 208, 0.2);
+        }
+
+        .blog-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #40e0d0;
+        }
+
+        .blog-card p {
+            margin-bottom: 20px;
+            color: #d0d0d0;
+        }
+
+        .read-more {
+            color: #ff6b6b;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .read-more:hover {
+            color: #40e0d0;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .contact-info {
+            padding: 30px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #40e0d0;
+        }
+
+        .contact-item {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-item i {
+            margin-right: 15px;
+            color: #ff6b6b;
+            width: 20px;
+        }
+
+        .contact-form {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #40e0d0;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #40e0d0;
+            box-shadow: 0 0 20px rgba(64, 224, 208, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #40e0d0, #ff6b6b);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(64, 224, 208, 0.3);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Notification Styles */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10000;
+            padding: 15px 20px;
+            border-radius: 10px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 300px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            animation: slideInRight 0.3s ease-out;
+        }
+
+        .notification.success {
+            background: linear-gradient(135deg, rgba(64, 224, 208, 0.9), rgba(72, 187, 120, 0.9));
+            border: 1px solid rgba(64, 224, 208, 0.3);
+        }
+
+        .notification.error {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.9), rgba(245, 101, 101, 0.9));
+            border: 1px solid rgba(255, 107, 107, 0.3);
+        }
+
+        .notification.info {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.9), rgba(99, 102, 241, 0.9));
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .notification-close {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 5px;
+            margin-left: auto;
+            border-radius: 50%;
+            transition: background-color 0.3s ease;
+        }
+
+        .notification-close:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Blog Modal Styles */
+        .blog-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            padding: 20px;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .blog-modal-content {
+            max-width: 800px;
+            max-height: 90vh;
+            width: 100%;
+            overflow-y: auto;
+            animation: slideInUp 0.3s ease-out;
+        }
+
+        .blog-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 30px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .blog-modal-header h2 {
+            margin: 0;
+            color: #40e0d0;
+            font-size: 1.8rem;
+        }
+
+        .blog-modal-close {
+            background: none;
+            border: none;
+            color: #ff6b6b;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .blog-modal-close:hover {
+            background: rgba(255, 107, 107, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .blog-modal-body {
+            padding: 30px;
+            line-height: 1.8;
+        }
+
+        .blog-modal-body h3 {
+            color: #40e0d0;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .blog-modal-body h4 {
+            color: #ff6b6b;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        .blog-modal-body p {
+            margin-bottom: 15px;
+            color: #d0d0d0;
+        }
+
+        .blog-modal-body ul {
+            margin-left: 20px;
+            color: #d0d0d0;
+        }
+
+        .blog-modal-body li {
+            margin-bottom: 8px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                position: static;
+                margin: 20px;
+                text-align: center;
+            }
+
+            nav a {
+                display: block;
+                margin: 10px 0;
+            }
+
+            .hero {
+                padding-top: 50px;
+            }
+
+            .section {
+                padding: 60px 20px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation" id="bgAnimation"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Uppunuthala Swathi</h1>
+            <h2>3rd Year CSE Student @ BVRITH College of Women in Engineering</h2>
+            <p>Passionate about building software, exploring tech innovations, and solving real-world problems.</p>
+            <div class="resume-actions">
+                <a href="#" id="downloadResume" class="btn-primary">
+                    <i class="fas fa-download"></i> Download Resume
+                </a>
+                <label for="resumeUpload" class="btn-primary" style="cursor: pointer;">
+                    <i class="fas fa-upload"></i> Upload Resume
+                </label>
+                <input type="file" id="resumeUpload" accept=".pdf,.doc,.docx" style="display: none;">
+            </div>
+            
+            <div class="quick-connect">
+                <a href="javascript:void(0)" 
+                   class="btn-primary whatsapp-btn"
+                   onclick="openWhatsApp()">
+                    <i class="fab fa-whatsapp"></i> Connect on WhatsApp
+                </a>
+            </div>
+
+            <div class="social-links">
+                <a href="https://github.com/UppunuthalaSwathi" target="_blank">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/swathi-uppunuthala-469207322" target="_blank">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section fade-in">
+        <h2>About Me</h2>
+        <div class="about-content glass">
+            <p>Hello! I'm Uppunuthala Swathi, a 3rd-year Computer Science Engineering student at BVRITH College of Women in Engineering. I enjoy coding, exploring new technologies, and developing projects that solve practical problems. My goal is to build a strong foundation in software development and contribute to real-world tech solutions.</p>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section fade-in">
+        <h2>My Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-category glass">
+                <h3><i class="fas fa-code"></i> Languages</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">C</span>
+                    <span class="skill-tag">Java</span>
+                    <span class="skill-tag">Python</span>
+                </div>
+            </div>
+            <div class="skill-category glass">
+                <h3><i class="fas fa-globe"></i> Web Technologies</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">HTML</span>
+                    <span class="skill-tag">CSS</span>
+                    <span class="skill-tag">JavaScript</span>
+                </div>
+            </div>
+            <div class="skill-category glass">
+                <h3><i class="fas fa-tools"></i> Tools</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Git</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section fade-in">
+        <h2>My Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card glass">
+                <h3>Smart Attendance System</h3>
+                <p>Automated system for tracking student attendance using modern web technologies.</p>
+                <div class="tech-stack">
+                    <span class="tech-tag">HTML</span>
+                    <span class="tech-tag">CSS</span>
+                    <span class="tech-tag">JavaScript</span>
+                    <span class="tech-tag">Python</span>
+                </div>
+                <a href="https://github.com/UppunuthalaSwathi" target="_blank" class="read-more">View Profile</a>
+            </div>
+            <div class="project-card glass">
+                <h3>Weather App</h3>
+                <p>Web application to display live weather updates with a clean, responsive interface.</p>
+                <div class="tech-stack">
+                    <span class="tech-tag">HTML</span>
+                    <span class="tech-tag">CSS</span>
+                    <span class="tech-tag">JavaScript</span>
+                    <span class="tech-tag">API</span>
+                </div>
+                <a href="https://github.com/UppunuthalaSwathi" target="_blank" class="read-more">View Profile</a>
+            </div>
+            <div class="project-card glass">
+                <h3>Resume Screening System</h3>
+                <p>Automates shortlisting and ranking candidates based on resume analysis.</p>
+                <div class="tech-stack">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">JavaScript</span>
+                    <span class="tech-tag">HTML</span>
+                    <span class="tech-tag">CSS</span>
+                </div>
+                <a href="https://github.com/UppunuthalaSwathi" target="_blank" class="read-more">View Profile</a>
+            </div>
+            <div class="project-card glass">
+                <h3>Orphanage Adoption Management</h3>
+                <p>Digital platform to manage the adoption process efficiently and securely.</p>
+                <div class="tech-stack">
+                    <span class="tech-tag">Node.js</span>
+                    <span class="tech-tag">HTML</span>
+                    <span class="tech-tag">CSS</span>
+                    <span class="tech-tag">JavaScript</span>
+                </div>
+                <a href="https://github.com/UppunuthalaSwathi" target="_blank" class="read-more">View Profile</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="section fade-in">
+        <h2>My Blog</h2>
+        <div class="blog-grid">
+            <div class="blog-card glass">
+                <h3>How to Build Your First Web App as a Student</h3>
+                <p>Practical tips and steps for CSE students to build their first web application with simple tools and modern technologies.</p>
+                <a href="javascript:void(0)" onclick="openBlogPost('web-app-guide')" class="read-more">Read More</a>
+            </div>
+            <div class="blog-card glass">
+                <h3>Tips for Cracking Coding Interviews</h3>
+                <p>Essential strategies and preparation techniques to excel in technical interviews and land your dream job.</p>
+                <a href="javascript:void(0)" onclick="openBlogPost('interview-tips')" class="read-more">Read More</a>
+            </div>
+            <div class="blog-card glass">
+                <h3>The Power of Open Source for Students</h3>
+                <p>How contributing to open source projects can accelerate your learning and build a strong developer portfolio.</p>
+                <a href="javascript:void(0)" onclick="openBlogPost('open-source-power')" class="read-more">Read More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section fade-in">
+        <h2>Contact Me</h2>
+        <div class="contact-content">
+            <div class="contact-info glass">
+                <h3>Get In Touch</h3>
+                <div class="contact-item">
+                    <i class="fas fa-user"></i>
+                    <span>Uppunuthala Swathi</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>swathiuppunuthala35@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+91 7013079281</span>
+                </div>
+                <div class="social-links">
+                    <a href="https://github.com/UppunuthalaSwathi" target="_blank">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/swathi-uppunuthala-469207322" target="_blank">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="contact-form glass">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Uppunuthala Swathi</p>
+            <div class="social-links">
+                <a href="https://github.com/UppunuthalaSwathi" target="_blank">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/swathi-uppunuthala-469207322" target="_blank">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <a href="#home" class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script>
+        // Animated Background Particles
+        function createParticles() {
+            const bgAnimation = document.getElementById('bgAnimation');
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 4 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                
+                bgAnimation.appendChild(particle);
+            }
+        }
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll Animations
+        function handleScrollAnimations() {
+            const elements = document.querySelectorAll('.fade-in');
+            const windowHeight = window.innerHeight;
+
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // Scroll to Top Button
+        function handleScrollTop() {
+            const scrollTop = document.getElementById('scrollTop');
+            if (window.pageYOffset > 300) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        }
+
+        // Form Validation and Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            
+            // Basic validation
+            if (!name || !email || !message) {
+                showNotification('Please fill in all fields.', 'error');
+                return;
+            }
+            
+            if (!isValidEmail(email)) {
+                showNotification('Please enter a valid email address.', 'error');
+                return;
+            }
+            
+            // Show loading state
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Opening Gmail...';
+            submitBtn.disabled = true;
+            
+            // Store message locally as backup
+            const messages = JSON.parse(localStorage.getItem('portfolioMessages') || '[]');
+            const newMessage = {
+                name,
+                email,
+                message,
+                timestamp: new Date().toISOString(),
+                id: Date.now()
+            };
+            messages.push(newMessage);
+            localStorage.setItem('portfolioMessages', JSON.stringify(messages));
+            
+            // Create email content
+            const emailAddress = 'swathiuppunuthala35@gmail.com';
+            const emailSubject = `Portfolio Contact from ${name}`;
+            const emailBody = `Hi Swathi,\n\nYou have a new message from your portfolio:\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}\n\nBest regards,\n${name}`;
+            
+            // Open Gmail directly
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${emailAddress}&su=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+            
+            // Small delay to show loading state
+            setTimeout(() => {
+                window.open(gmailUrl, '_blank');
+                
+                // Reset form and button
+                document.getElementById('contactForm').reset();
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                
+                // Show success message
+                showNotification('✅ Gmail opened! Please send the email to complete your message.', 'success');
+            }, 1000);
+        });
+
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // Notification System
+        function showNotification(message, type = 'info') {
+            // Remove existing notifications
+            const existingNotifications = document.querySelectorAll('.notification');
+            existingNotifications.forEach(notification => notification.remove());
+            
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i>
+                <span>${message}</span>
+                <button onclick="this.parentElement.remove()" class="notification-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+
+
+        // Resume Upload and Download Functionality
+        function initializeResumeFeatures() {
+            const downloadBtn = document.getElementById('downloadResume');
+            const uploadInput = document.getElementById('resumeUpload');
+            
+            // Check if resume exists in localStorage
+            const storedResume = localStorage.getItem('userResume');
+            if (storedResume) {
+                downloadBtn.style.display = 'inline-block';
+                downloadBtn.onclick = function(e) {
+                    e.preventDefault();
+                    downloadStoredResume();
+                };
+            } else {
+                downloadBtn.style.display = 'none';
+            }
+            
+            // Handle resume upload
+            uploadInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    if (file.size > 5 * 1024 * 1024) { // 5MB limit
+                        showNotification('File size should be less than 5MB', 'error');
+                        return;
+                    }
+                    
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const resumeData = {
+                            name: file.name,
+                            type: file.type,
+                            data: e.target.result,
+                            uploadDate: new Date().toISOString()
+                        };
+                        
+                        localStorage.setItem('userResume', JSON.stringify(resumeData));
+                        downloadBtn.style.display = 'inline-block';
+                        downloadBtn.onclick = function(e) {
+                            e.preventDefault();
+                            downloadStoredResume();
+                        };
+                        
+                        showNotification('Resume uploaded successfully!', 'success');
+                    };
+                    
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+        
+        function downloadStoredResume() {
+            const storedResume = localStorage.getItem('userResume');
+            if (storedResume) {
+                const resumeData = JSON.parse(storedResume);
+                const link = document.createElement('a');
+                link.href = resumeData.data;
+                link.download = resumeData.name;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                showNotification('Resume downloaded successfully!', 'success');
+            } else {
+                showNotification('No resume found. Please upload a resume first.', 'error');
+            }
+        }
+
+        // Blog Post Modal Functionality
+        function openBlogPost(postId) {
+            const blogPosts = {
+                'web-app-guide': {
+                    title: 'How to Build Your First Web App as a Student',
+                    content: `
+                        <h3>Getting Started with Web Development</h3>
+                        <p>Building your first web application as a student can seem daunting, but with the right approach and tools, it becomes an exciting journey of learning and creativity.</p>
+                        
+                        <h4>1. Choose Your Tech Stack</h4>
+                        <p>Start with the basics: HTML, CSS, and JavaScript. These three technologies form the foundation of web development and are essential for any web application.</p>
+                        
+                        <h4>2. Plan Your Project</h4>
+                        <p>Before writing code, sketch out your idea. What problem does your app solve? Who are your users? Having a clear vision will guide your development process.</p>
+                        
+                        <h4>3. Start Small</h4>
+                        <p>Begin with a simple project like a to-do list, calculator, or weather app. These projects teach fundamental concepts without overwhelming complexity.</p>
+                        
+                        <h4>4. Use Version Control</h4>
+                        <p>Learn Git and GitHub early. Version control is crucial for tracking changes and collaborating with others.</p>
+                        
+                        <h4>5. Deploy Your App</h4>
+                        <p>Use free platforms like Netlify, Vercel, or GitHub Pages to make your app accessible online. Seeing your work live is incredibly motivating!</p>
+                        
+                        <p><strong>Remember:</strong> Every expert was once a beginner. Don't be afraid to make mistakes – they're part of the learning process!</p>
+                    `
+                },
+                'interview-tips': {
+                    title: 'Tips for Cracking Coding Interviews',
+                    content: `
+                        <h3>Master the Art of Technical Interviews</h3>
+                        <p>Coding interviews can be challenging, but with proper preparation and strategy, you can excel and land your dream job.</p>
+                        
+                        <h4>1. Master the Fundamentals</h4>
+                        <p>Focus on data structures (arrays, linked lists, trees, graphs) and algorithms (sorting, searching, dynamic programming). These form the backbone of most interview questions.</p>
+                        
+                        <h4>2. Practice Regularly</h4>
+                        <p>Use platforms like LeetCode, HackerRank, and CodeSignal. Aim to solve at least one problem daily and gradually increase difficulty.</p>
+                        
+                        <h4>3. Think Out Loud</h4>
+                        <p>During interviews, verbalize your thought process. Interviewers want to understand how you approach problems, not just see the final solution.</p>
+                        
+                        <h4>4. Ask Clarifying Questions</h4>
+                        <p>Before jumping into coding, make sure you understand the problem completely. Ask about edge cases, input constraints, and expected output format.</p>
+                        
+                        <h4>5. Optimize Your Solution</h4>
+                        <p>Start with a brute force approach, then optimize. Discuss time and space complexity and explain trade-offs.</p>
+                        
+                        <h4>6. Prepare for Behavioral Questions</h4>
+                        <p>Use the STAR method (Situation, Task, Action, Result) to structure your responses about past experiences and challenges.</p>
+                        
+                        <p><strong>Pro Tip:</strong> Mock interviews with friends or online platforms can significantly boost your confidence!</p>
+                    `
+                },
+                'open-source-power': {
+                    title: 'The Power of Open Source for Students',
+                    content: `
+                        <h3>Why Open Source is a Game-Changer for Students</h3>
+                        <p>Contributing to open source projects is one of the most effective ways to accelerate your learning, build your portfolio, and connect with the global developer community.</p>
+                        
+                        <h4>1. Real-World Experience</h4>
+                        <p>Open source projects expose you to production-quality code, industry best practices, and collaborative development workflows that you won't find in academic projects.</p>
+                        
+                        <h4>2. Build Your Portfolio</h4>
+                        <p>Your GitHub contributions serve as a public portfolio. Employers can see your coding style, problem-solving approach, and commitment to continuous learning.</p>
+                        
+                        <h4>3. Learn from Experts</h4>
+                        <p>Work alongside experienced developers who provide code reviews, mentorship, and insights into professional development practices.</p>
+                        
+                        <h4>4. Networking Opportunities</h4>
+                        <p>The open source community is incredibly welcoming. You'll build relationships that can lead to job opportunities, mentorships, and lifelong friendships.</p>
+                        
+                        <h4>5. Getting Started</h4>
+                        <p>Look for "good first issue" or "beginner-friendly" labels on GitHub. Start with documentation improvements or small bug fixes before tackling larger features.</p>
+                        
+                        <h4>6. Popular Projects for Beginners</h4>
+                        <ul>
+                            <li>freeCodeCamp - Educational platform</li>
+                            <li>First Timers Only - Curated beginner issues</li>
+                            <li>Awesome Lists - Documentation projects</li>
+                            <li>Mozilla Developer Network - Web documentation</li>
+                        </ul>
+                        
+                        <p><strong>Remember:</strong> Every contribution matters, no matter how small. Start today and watch your skills grow exponentially!</p>
+                    `
+                }
+            };
+            
+            const post = blogPosts[postId];
+            if (post) {
+                showBlogModal(post.title, post.content);
+            }
+        }
+        
+        function showBlogModal(title, content) {
+            const modal = document.createElement('div');
+            modal.className = 'blog-modal';
+            modal.innerHTML = `
+                <div class="blog-modal-content glass">
+                    <div class="blog-modal-header">
+                        <h2>${title}</h2>
+                        <button class="blog-modal-close" onclick="closeBlogModal()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="blog-modal-body">
+                        ${content}
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            document.body.style.overflow = 'hidden';
+            
+            // Add click outside to close
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeBlogModal();
+                }
+            });
+        }
+        
+        function closeBlogModal() {
+            const modal = document.querySelector('.blog-modal');
+            if (modal) {
+                modal.remove();
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // WhatsApp Connection Function - ZERO API calls, 100% working
+        function openWhatsApp() {
+            const phoneNumber = '917013079281';
+            const message = 'Hi Swathi! I found your portfolio and would like to connect. Looking forward to discussing opportunities!';
+            
+            // Detect if user is on mobile device
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            
+            if (isMobile) {
+                // On mobile: try WhatsApp app protocol (no API calls)
+                const whatsappUrl = `whatsapp://send?phone=${phoneNumber}&text=${encodeURIComponent(message)}`;
+                
+                // Use window.location to avoid any API blocking
+                try {
+                    window.location.href = whatsappUrl;
+                    showNotification('Opening WhatsApp app... 📱', 'success');
+                } catch (error) {
+                    // If that fails, show the contact modal
+                    showFallbackContact();
+                }
+                
+                // Always show fallback after 2 seconds as backup
+                setTimeout(() => {
+                    showFallbackContact();
+                }, 2000);
+                
+            } else {
+                // On desktop: directly show contact modal (most reliable)
+                showFallbackContact();
+            }
+        }
+        
+        function showFallbackContact() {
+            const modal = document.createElement('div');
+            modal.className = 'blog-modal';
+            modal.innerHTML = `
+                <div class="blog-modal-content glass">
+                    <div class="blog-modal-header">
+                        <h2>Connect via WhatsApp</h2>
+                        <button class="blog-modal-close" onclick="closeBlogModal()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="blog-modal-body">
+                        <p style="text-align: center; margin-bottom: 20px;">
+                            <i class="fab fa-whatsapp" style="font-size: 3rem; color: #25D366; margin-bottom: 15px;"></i>
+                        </p>
+                        <h3 style="text-align: center; margin-bottom: 20px;">Let's Connect!</h3>
+                        <p style="text-align: center; margin-bottom: 25px;">
+                            Save my number and send me a message on WhatsApp:
+                        </p>
+                        <div style="text-align: center; margin-bottom: 25px;">
+                            <div style="background: rgba(37, 211, 102, 0.2); padding: 15px; border-radius: 10px; display: inline-block;">
+                                <strong style="font-size: 1.3rem; color: #25D366;">+91 7013079281</strong>
+                            </div>
+                        </div>
+                        <p style="text-align: center; margin-bottom: 20px;">
+                            <strong>Suggested message:</strong>
+                        </p>
+                        <div style="background: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+                            <em>"Hi Swathi! I found your portfolio and would like to connect. Looking forward to discussing opportunities!"</em>
+                        </div>
+                        <div style="text-align: center;">
+                            <button onclick="copyPhoneNumber()" class="btn-primary" style="margin: 5px;">
+                                <i class="fas fa-copy"></i> Copy Number
+                            </button>
+                            <button onclick="copyMessage()" class="btn-primary" style="margin: 5px;">
+                                <i class="fas fa-copy"></i> Copy Message
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            document.body.style.overflow = 'hidden';
+            
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeBlogModal();
+                }
+            });
+        }
+        
+        function copyPhoneNumber() {
+            const phoneNumber = '+91 7013079281';
+            navigator.clipboard.writeText(phoneNumber).then(() => {
+                showNotification('Phone number copied! 📋', 'success');
+            }).catch(() => {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = phoneNumber;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showNotification('Phone number copied! 📋', 'success');
+            });
+        }
+        
+        function copyMessage() {
+            const message = 'Hi Swathi! I found your portfolio and would like to connect. Looking forward to discussing opportunities!';
+            navigator.clipboard.writeText(message).then(() => {
+                showNotification('Message copied! 📋', 'success');
+            }).catch(() => {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = message;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showNotification('Message copied! 📋', 'success');
+            });
+        }
+
+        // Event Listeners
+        window.addEventListener('scroll', () => {
+            handleScrollAnimations();
+            handleScrollTop();
+        });
+
+        window.addEventListener('load', () => {
+            createParticles();
+            handleScrollAnimations();
+            initializeResumeFeatures();
+        });
+
+        // Typing Effect for Hero Section (Optional Enhancement)
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.innerHTML = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            
+            type();
+        }
+
+        // Initialize typing effect on load
+        window.addEventListener('load', () => {
+            const heroTitle = document.querySelector('.hero h1');
+            const originalText = heroTitle.textContent;
+            setTimeout(() => {
+                typeWriter(heroTitle, originalText, 150);
+            }, 500);
+        });
+
+
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97c855efe72e8b82',t:'MTc1NzQzODIxMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
